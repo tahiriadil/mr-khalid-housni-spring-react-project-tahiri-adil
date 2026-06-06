@@ -1,11 +1,9 @@
 package com.bienetre.backend.model;
 
 import jakarta.persistence.*;
-import lombok.Data;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
-@Data
 @Entity
 @Table(name = "rendezvous")
 public class RendezVous {
@@ -30,4 +28,20 @@ public class RendezVous {
 
     @Column(nullable = false)
     private String statut = "en_attente";
+
+    // Getters
+    public Long getId() { return id; }
+    public User getClient() { return client; }
+    public Service getService() { return service; }
+    public LocalDate getDate() { return date; }
+    public LocalTime getHeure() { return heure; }
+    public String getStatut() { return statut; }
+
+    // Setters
+    public void setId(Long id) { this.id = id; }
+    public void setClient(User client) { this.client = client; }
+    public void setService(Service service) { this.service = service; }
+    public void setDate(LocalDate date) { this.date = date; }
+    public void setHeure(LocalTime heure) { this.heure = heure; }
+    public void setStatut(String statut) { this.statut = statut; }
 }

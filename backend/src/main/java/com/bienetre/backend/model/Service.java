@@ -1,10 +1,8 @@
 package com.bienetre.backend.model;
 
 import jakarta.persistence.*;
-import lombok.Data;
 import java.math.BigDecimal;
 
-@Data
 @Entity
 @Table(name = "services")
 public class Service {
@@ -26,4 +24,20 @@ public class Service {
     private Integer duree;
 
     private String image;
+
+    // Getters
+    public Long getId() { return id; }
+    public String getNom() { return nom; }
+    public String getDescription() { return description; }
+    public BigDecimal getPrix() { return prix; }
+    public Integer getDuree() { return duree; }
+    public String getImage() { return image; }
+
+    // Setters
+    public void setId(Long id) { this.id = id; }
+    public void setNom(String nom) { this.nom = nom; }
+    public void setDescription(String description) { this.description = description; }
+    public void setPrix(BigDecimal prix) { this.prix = prix; }
+    public void setDuree(Integer duree) { this.duree = duree; }
+    public void setImage(String image) { this.image = image; }
 }

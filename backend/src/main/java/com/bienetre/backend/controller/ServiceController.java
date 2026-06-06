@@ -62,6 +62,39 @@ public class ServiceController {
         }
         return ResponseEntity.ok(serviceService.save(service));
     }
+    
+    
+    @PutMapping("/{id}")
+    public ResponseEntity<?> update(
+            @PathVariable Long id,
+            @RequestParam("nom") String nom,
+            @RequestParam("description") String description,
+            @RequestParam("prix") BigDecimal prix,
+            @RequestParam("duree") Integer duree,
+            @RequestParam(value = "image", required = false) MultipartFile image) {
+
+        Service service = serviceService.findById(id)
+                .orElseThrow(() -> new RuntimeException("Service non trouvé"));
+
+        service.setNom(nom);
+        service.setDescription(description);
+        service.setPrix(prix);
+        service.setDuree(duree);
+
+        if (image != null && !image.isEmpty()) {
+            try {
+                String filename = UUID.randomUUID() + "_" + image.getOriginalFilename();
+                Path path = Paths.get(uploadDir, filename);
+                Files.createDirectories(path.getParent());
+                Files.copy(image.getInputStream(), path, StandardCopyOption.REPLACE_EXISTING);
+                service.setImage("/uploads/services/" + filename);
+            } catch (IOException e) {
+                return ResponseEntity.internalServerError().body("Erreur upload image");
+            }
+        }
+        return ResponseEntity.ok(serviceService.save(service));
+    }
+    
 
     @DeleteMapping("/{id}")
     public ResponseEntity<?> delete(@PathVariable Long id) {
